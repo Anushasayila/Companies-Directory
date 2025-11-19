@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import MaterialTable from "@material-table/core";
+import MaterialTable, { MTableToolbar } from "@material-table/core";
 import { TablePagination } from "@mui/material";
 import { getCompanies } from "../services/CompanyService";
 
@@ -54,37 +54,40 @@ const CompanyTable = () => {
     return (
         <div style={{ maxWidth: "80%", margin: "20px auto" }}>
             <MaterialTable
-                title="Companies Directory"
+                title=""
                 columns={columns}
                 data={companies}
                 options={{
+                    title:false,
+                    searching:true,
                     filtering: true,
                     sorting: true,
                     paging: true,
                     pageSize: 5,
                     emptyRowsWhenPaging: false,
                     headerStyle: {
-                        backgroundColor: "#1976d2",
+                        backgroundColor: "#d2196fff",
                         fontWeight: "bold",
                         color: "white",
                     }
                 }}
                 components={{
-                    Toolbar: (props) => (
-                        <div style={{ padding: "16px" }}>
-                            <h2 style={{
-                                color: "#1976d2",
-                                margin: 0,
-                                fontWeight: "bold"
-                            }}>
-                                Companies Directory
-                            </h2>
-                        </div>
-                    ),
-                    Pagination: (props) => (
-                        <TablePagination {...props} rowsPerPageOptions={[5, 10, 20]} />
-                    )
-                }}
+    Toolbar: (props) => (
+        <div style={{ padding: "16px" }}>
+            <h2 style={{
+                color: "#d2196fff",
+                margin: 0,
+                fontWeight: "bold"
+            }}>
+                Companies Directory
+            </h2>
+            <MTableToolbar {...props} />
+        </div>
+    ),
+    Pagination: (props) => (
+        <TablePagination {...props} rowsPerPageOptions={[5, 10, 20]} />
+    )
+}}
             />
         </div>
     );
